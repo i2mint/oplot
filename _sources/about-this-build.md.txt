@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-10-20 10:05 UTC** from commit <a href="https://github.com/i2mint/oplot/commit/04285f607026e427294c0075ab808bc6df2f25c5"><code>04285f6</code></a> on branch <code>master</code>, for **oplot 0.1.28** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 01:25 UTC** from commit <a href="https://github.com/i2mint/oplot/commit/4e571ddef5388e16a578530c4a2a0866a99f7d85"><code>4e571dd</code></a> on branch <code>master</code>, for **oplot 0.1.29** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.28) is behind the latest release on PyPI (0.1.29): `pip install oplot` gives newer code than these docs describe.
+- The documented version (0.1.29) is behind the latest release on PyPI (0.1.30): `pip install oplot` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/oplot/commit/04285f607026e427294c0075ab808bc6df2f25c5"><code>04285f607026e427294c0075ab808bc6df2f25c5</code></a> |
+| Commit | <a href="https://github.com/i2mint/oplot/commit/4e571ddef5388e16a578530c4a2a0866a99f7d85"><code>4e571ddef5388e16a578530c4a2a0866a99f7d85</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,18 +28,18 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>i2mint/oplot</code> |
-| Run | <a href="https://github.com/i2mint/oplot/actions/runs/39405258996">39405258996</a> |
+| Run | <a href="https://github.com/i2mint/oplot/actions/runs/47592897380">47592897380</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>04285f607026e427294c0075ab808bc6df2f25c5</code> (in the history of the built commit) |
+| Event commit | <code>4e571ddef5388e16a578530c4a2a0866a99f7d85</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.18 |
+| epythet | 0.2.26 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
-| Python | 3.12.15 |
+| Python | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -55,14 +55,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/oplot/0.1.29/">0.1.29</a>, newer than the documented version (0.1.28).
+Latest release: <a href="https://pypi.org/project/oplot/0.1.30/">0.1.30</a>, newer than the documented version (0.1.29).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/oplot && cd oplot
-git checkout 04285f607026e427294c0075ab808bc6df2f25c5
-pip install "epythet==0.2.18"
+git checkout 4e571ddef5388e16a578530c4a2a0866a99f7d85
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

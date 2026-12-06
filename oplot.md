@@ -1,4 +1,4 @@
-> built 2026-10-20 10:05 UTC from 04285f6 (master) · oplot 0.1.28. Details: build_info.json
+> built 2026-12-06 01:25 UTC from 4e571dd (master) · oplot 0.1.29. Details: build_info.json
 
 # index.html.md
 
@@ -867,9 +867,9 @@ corresponding to percentiles to a timeline of outlier scores
 
 | [`find_last_normal_idx`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.find_last_normal_idx)(sorted_truth)               | Return the index of the last 0 in the sorted_truth array                                                                                                                  |
 |---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`find_prop_markers`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.find_prop_markers)(sorted_scores, sorted_truth)   | Find the score thresholds starting at which the proportion of n_normal / n_total is on or below the values in ratio_markers.                                              |
+| [`find_prop_markers`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.find_prop_markers)(sorted_scores, sorted_truth)   | Find the score thresholds starting at which the proportion of n_normal / n_total is below the values in ratio_markers.                                                    |
 | [`get_confused_part`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.get_confused_part)(sorted_scores, sorted_truth)   | Return the scores in the confused zone, i.e. scores whose range of values contains normal and anormal samples.                                                            |
-| [`get_confusion_zones_percentiles`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.get_confusion_zones_percentiles)(scores, truth)   | Get the percentiles of the normal scores in the confused zone.                                                                                                            |
+| [`get_confusion_zones_percentiles`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.get_confusion_zones_percentiles)(scores, truth)   | Get the boundaries of percentile zones inside the confused zone, i.e. the scores between the lowest anomaly score and the highest normal score.                           |
 | [`get_confusion_zones_std`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.get_confusion_zones_std)(scores[, truth, ...])    | Get a list of zones boundaries based on the standard deviation of the normal scores                                                                                       |
 | [`get_percentiles`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.get_percentiles)(scores, n_percentiles)           | A function computing the n_percentiles of scores.                                                                                                                         |
 | [`plot_scores_and_zones`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.plot_scores_and_zones)(scores, zones[, box, ...]) | Plot the scores on a timeline with color according to which zone they belong too, green under the first value in zones, red above the last and a shade from green to red. |
@@ -894,10 +894,33 @@ Return the index of the last 0 in the sorted_truth array
 ### oplot.outlier_scores.find_prop_markers(sorted_scores, sorted_truth, ratio_markers=(1, 0.75, 0.5), add_full_out_zone=True)
 
 Find the score thresholds starting at which the proportion of n_normal / n_total
-is on or below the values in ratio_markers. If the proportion is never reached, the
-proportions are skipped and the thresholds array is shorter than the ratio_markers tuple
+is below the values in ratio_markers. If the proportion is never reached, the
+proportions are skipped and the thresholds array is shorter than the ratio_markers tuple.
 If add_full_out_zone is set to True, the zone where all scores are from abnormal sound is added and
 any zone above that one is removed.
+
+The proportion is measured at a score, counting every sample with that score or a
+lower one, so tied scores give the same thresholds whatever their order. A
+proportion that falls below several markers at once gives that score once per
+marker, so thresholds line up with ratio_markers (with `add_full_out_zone`, the
+last threshold may repeat one of them). Scores must be sorted and free of NaN.
+
+```pycon
+>>> scores = [1, 2, 3, 4]
+>>> find_prop_markers(scores, [0, 0, 1, 1], ratio_markers=(1, 0.75, 0.5), add_full_out_zone=False)
+array([3, 3])
+>>> find_prop_markers(scores, [0, 0, 1, 1], ratio_markers=(1, 0.75, 0.5))
+array([2])
+```
+
+Ties: the order of equally scored samples does not matter.
+
+```pycon
+>>> a = find_prop_markers([1, 2, 2, 3], [0, 0, 1, 1], ratio_markers=(1, 0.7))
+>>> b = find_prop_markers([1, 2, 2, 3], [0, 1, 0, 1], ratio_markers=(1, 0.7))
+>>> bool((a == b).all())
+True
+```
 
 ### oplot.outlier_scores.get_confused_part(sorted_scores, sorted_truth)
 
@@ -911,7 +934,14 @@ Return the scores in the confused zone, i.e. scores whose range of values contai
 
 ### oplot.outlier_scores.get_confusion_zones_percentiles(scores, truth, n_percentiles=1)
 
-Get the percentiles of the normal scores in the confused zone.
+Get the boundaries of percentile zones inside the confused zone, i.e. the scores
+between the lowest anomaly score and the highest normal score.
+
+When the classes do not overlap, the gap `(max_normal, min_anomaly)` is returned
+(as a tuple, like the `n_percentiles == 1` case; otherwise an array).
+Otherwise the percentiles are those of whichever class (normal or anomaly) has
+more samples in the confused zone (a tie in the counts uses the anomaly scores), and the zone’s two ends are
+always included.
 
 * **Parameters:**
   * **scores** – an array of outlier scores
@@ -923,6 +953,11 @@ Get the percentiles of the normal scores in the confused zone.
 ### oplot.outlier_scores.get_confusion_zones_std(scores, truth=None, n_zones=6, std_per_zone=0.5)
 
 Get a list of zones boundaries based on the standard deviation of the normal scores
+
+The first boundary is the mean of the normal scores, then one every
+`std_per_zone` standard deviations above it. That is intended: [`plot_scores_and_zones()`](_autosummary/oplot.outlier_scores.html.md#oplot.outlier_scores.plot_scores_and_zones) paints scores at or below `zones[0]`
+green, so the green region is the lower, more clearly normal half of the normal
+scores, and the shade shifts to red as scores climb above the mean.
 
 * **Parameters:**
   * **scores** – an array of outlier scores
@@ -953,6 +988,13 @@ array([1.5, 2. , 2.5, 3. , 3.5])
 array([1.5, 2. , 2.5, 3. , 3.5, 4. ])
 >>> get_percentiles(arr, n_percentiles=7)
 array([1. , 1.5, 2. , 2.5, 3. , 3.5, 4. ])
+```
+
+A single score has nothing to interpolate: it is repeated.
+
+```pycon
+>>> get_percentiles([5], n_percentiles=3)
+array([5, 5, 5])
 ```
 
 ### oplot.outlier_scores.plot_scores_and_zones(scores, zones, box=None, title=None, lines=True)
@@ -1971,18 +2013,18 @@ reference_time
 
 # About this build
 
-This documentation was built on **2026-10-20 10:05 UTC** from commit <a href="https://github.com/i2mint/oplot/commit/04285f607026e427294c0075ab808bc6df2f25c5"><code>04285f6</code></a> on branch <code>master</code>, for **oplot 0.1.28** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 01:25 UTC** from commit <a href="https://github.com/i2mint/oplot/commit/4e571ddef5388e16a578530c4a2a0866a99f7d85"><code>4e571dd</code></a> on branch <code>master</code>, for **oplot 0.1.29** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.28) is behind the latest release on PyPI (0.1.29): `pip install oplot` gives newer code than these docs describe.
+- The documented version (0.1.29) is behind the latest release on PyPI (0.1.30): `pip install oplot` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                     |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/oplot/commit/04285f607026e427294c0075ab808bc6df2f25c5"><code>04285f607026e427294c0075ab808bc6df2f25c5</code></a> |
+| Commit              | <a href="https://github.com/i2mint/oplot/commit/4e571ddef5388e16a578530c4a2a0866a99f7d85"><code>4e571ddef5388e16a578530c4a2a0866a99f7d85</code></a> |
 | Branch              | <code>master</code>                                                                                                                                 |
 | Tags at this commit | none                                                                                                                                                |
 | Working tree        | clean                                                                                                                                               |
@@ -1993,18 +2035,18 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/oplot</code>                                                                  |
-| Run          | <a href="https://github.com/i2mint/oplot/actions/runs/39405258996">39405258996</a>         |
+| Run          | <a href="https://github.com/i2mint/oplot/actions/runs/47592897380">47592897380</a>         |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>04285f607026e427294c0075ab808bc6df2f25c5</code> (in the history of the built commit) |
+| Event commit | <code>4e571ddef5388e16a578530c4a2a0866a99f7d85</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.18  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
-| Python   | 3.12.15 |
+| Python   | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -2020,14 +2062,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/oplot/0.1.29/">0.1.29</a>, newer than the documented version (0.1.28).
+Latest release: <a href="https://pypi.org/project/oplot/0.1.30/">0.1.30</a>, newer than the documented version (0.1.29).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/oplot && cd oplot
-git checkout 04285f607026e427294c0075ab808bc6df2f25c5
-pip install "epythet==0.2.18"
+git checkout 4e571ddef5388e16a578530c4a2a0866a99f7d85
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

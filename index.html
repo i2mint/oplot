@@ -30,8 +30,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -39,12 +39,12 @@
     <link rel="stylesheet" type="text/css" href="_static/epythet.css?v=814d7ffe" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=34399df3"></script>
+    <script src="_static/documentation_options.js?v=904119ea"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,7 +57,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.28" />
+  <meta name="docsearch:version" content="0.1.29" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -105,7 +105,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -168,14 +168,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -210,7 +210,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -226,7 +226,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -262,14 +262,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -324,7 +324,7 @@
 <p><code class="docutils literal notranslate"><span class="pre">oplot</span></code> is a medley of various plotting and visualization functions, with
 <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> and <code class="docutils literal notranslate"><span class="pre">seaborn</span></code> in the background.</p>
 <section id="matrix-py">
-<h1>matrix.py<a class="headerlink" href="#matrix-py" title="Link to this heading">#</a></h1>
+<span id="matrixpy"></span><h1>matrix.py<a class="headerlink" href="#matrix-py" title="Link to this heading">#</a></h1>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">oplot</span><span class="w"> </span><span class="kn">import</span> <span class="n">heatmap</span>
 
@@ -353,7 +353,7 @@
 </div>
 </section>
 <section id="multiplots-py">
-<h1>multiplots.py<a class="headerlink" href="#multiplots-py" title="Link to this heading">#</a></h1>
+<span id="multiplotspy"></span><h1>multiplots.py<a class="headerlink" href="#multiplots-py" title="Link to this heading">#</a></h1>
 <p>The multiplots module contains functions to make “grid like” plot made of
 several different plots. The main parameter is an iterator of functions, each
 taking an ax as input and drawing something on it.</p>
@@ -387,7 +387,7 @@ max_plot_per_file, and if needed several plots with no more than that many
 plots will be created.</p>
 </section>
 <section id="ui-scores-mapping-py">
-<h1>ui_scores_mapping.py<a class="headerlink" href="#ui-scores-mapping-py" title="Link to this heading">#</a></h1>
+<span id="ui_scores_mappingpy"></span><h1>ui_scores_mapping.py<a class="headerlink" href="#ui-scores-mapping-py" title="Link to this heading">#</a></h1>
 <p>The module contains functions to make “sigmoid like” mappings. The original
 and main intent is to provide function to map outlier scores to a bounded range,
 typically (0, 10). The function look like a sigmoid but in reality is linear
@@ -410,7 +410,7 @@ particular interest.</p>
 </a>
 </section>
 <section id="outlier-scores-py">
-<h1>outlier_scores.py<a class="headerlink" href="#outlier-scores-py" title="Link to this heading">#</a></h1>
+<span id="outlier_scorespy"></span><h1>outlier_scores.py<a class="headerlink" href="#outlier-scores-py" title="Link to this heading">#</a></h1>
 <p>This module contains functions to plot outlier scores with colors corresponding
 to chosen thresholds.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">oplot</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_scores_and_zones</span>
@@ -425,7 +425,7 @@ to chosen thresholds.</p>
 to find statistically meaningfull zones.</p>
 </section>
 <section id="plot-audio-py">
-<h1>plot_audio.py<a class="headerlink" href="#plot-audio-py" title="Link to this heading">#</a></h1>
+<span id="plot_audiopy"></span><h1>plot_audio.py<a class="headerlink" href="#plot-audio-py" title="Link to this heading">#</a></h1>
 <p>Here two functions of interest, plot_spectra which does what the name implies,
 and plot_wf_and_spectro which gives two plots on top of each others:</p>
 <p>a) the samples of wf over time</p>
@@ -435,9 +435,9 @@ and plot_wf_and_spectro which gives two plots on top of each others:</p>
 </a>
 </section>
 <section id="plot-data-set-py">
-<h1>plot_data_set.py<a class="headerlink" href="#plot-data-set-py" title="Link to this heading">#</a></h1>
+<span id="plot_data_setpy"></span><h1>plot_data_set.py<a class="headerlink" href="#plot-data-set-py" title="Link to this heading">#</a></h1>
 <section id="density-distribution">
-<h2>density_distribution<a class="headerlink" href="#density-distribution" title="Link to this heading">#</a></h2>
+<span id="density_distribution"></span><h2>density_distribution<a class="headerlink" href="#density-distribution" title="Link to this heading">#</a></h2>
 <p>Plots the density distribution of different data sets (arrays).</p>
 <p>Example of a data dict with data having two different distributions:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data_dict</span> <span class="o">=</span> <span class="p">{</span>
@@ -483,7 +483,7 @@ and plot_wf_and_spectro which gives two plots on top of each others:</p>
 <p><img alt="image" src="https://github.com/user-attachments/assets/a105d82e-7c35-41ea-a9a4-b276ed845ca9" /></p>
 </section>
 <section id="scatter-and-color-according-to-y">
-<h2>scatter_and_color_according_to_y<a class="headerlink" href="#scatter-and-color-according-to-y" title="Link to this heading">#</a></h2>
+<span id="scatter_and_color_according_to_y"></span><h2>scatter_and_color_according_to_y<a class="headerlink" href="#scatter-and-color-according-to-y" title="Link to this heading">#</a></h2>
 <p>Next, we have a look at <code class="docutils literal notranslate"><span class="pre">scatter_and_color_according_to_y</span></code>, which makes a 2d
 or 3d scatter plot with color representing the class. The dimension reduction
 is controled by the paramters projection and dim_reduct.</p>
@@ -517,7 +517,7 @@ from sklearn.datasets import make_classification</p>
 </a>
 </section>
 <section id="plot-stats-py">
-<h2>plot_stats.py<a class="headerlink" href="#plot-stats-py" title="Link to this heading">#</a></h2>
+<span id="plot_statspy"></span><h2>plot_stats.py<a class="headerlink" href="#plot-stats-py" title="Link to this heading">#</a></h2>
 <p>This module contains functions to plot statistics about datasets or model
 results.
 The confusion matrix is a classic easy one, below is a modification of an
@@ -654,7 +654,7 @@ less sense, some not at all.</p>
 </section>
 </section>
 <section id="ploting-distributions-density">
-<h1>Ploting Distributions/Density<a class="headerlink" href="#ploting-distributions-density" title="Link to this heading">#</a></h1>
+<span id="ploting-distributionsdensity"></span><h1>Ploting Distributions/Density<a class="headerlink" href="#ploting-distributions-density" title="Link to this heading">#</a></h1>
 <p>Testing the kdeplot_w_boundary_condition Function</p>
 <p>This section provides sample code to test the kdeplot_w_boundary_condition function with data drawn from two Gaussian distributions, using a boundary condition lambda X, Y: Y &lt;= X.</p>
 <section id="generate-some-data-to-test-on">
@@ -692,7 +692,7 @@ less sense, some not at all.</p>
 </div>
 </section>
 <section id="plot-with-boundary-condition-y-x">
-<h2>Plot with Boundary Condition <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">≤</span> <span class="pre">x</span></code><a class="headerlink" href="#plot-with-boundary-condition-y-x" title="Link to this heading">#</a></h2>
+<span id="plot-with-boundary-condition-y--x"></span><h2>Plot with Boundary Condition <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">≤</span> <span class="pre">x</span></code><a class="headerlink" href="#plot-with-boundary-condition-y-x" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">oplot</span><span class="w"> </span><span class="kn">import</span> <span class="n">kdeplot_w_boundary_condition</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
@@ -752,7 +752,7 @@ less sense, some not at all.</p>
 </section>
 </section>
 <section id="boundary-condition-y-x">
-<h2>Boundary Condition <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">≥</span> <span class="pre">x</span></code><a class="headerlink" href="#boundary-condition-y-x" title="Link to this heading">#</a></h2>
+<span id="boundary-condition-y--x"></span><h2>Boundary Condition <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">≥</span> <span class="pre">x</span></code><a class="headerlink" href="#boundary-condition-y-x" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define a different boundary condition function</span>
 <span class="n">boundary_condition</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">:</span> <span class="n">Y</span> <span class="o">&gt;=</span> <span class="n">X</span>
 
@@ -810,7 +810,7 @@ less sense, some not at all.</p>
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-10-20 10:05 UTC from <a href="https://github.com/i2mint/oplot/commit/04285f607026e427294c0075ab808bc6df2f25c5">04285f6</a> (master) · oplot 0.1.28 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 01:25 UTC from <a href="https://github.com/i2mint/oplot/commit/4e571ddef5388e16a578530c4a2a0866a99f7d85">4e571dd</a> (master) · oplot 0.1.29 · <a href="about-this-build.html">about this build</a></p>
 
                 </article>
               
@@ -837,7 +837,7 @@ less sense, some not at all.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -897,8 +897,8 @@ less sense, some not at all.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -910,7 +910,7 @@ less sense, some not at all.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>
