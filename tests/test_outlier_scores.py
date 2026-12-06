@@ -210,3 +210,9 @@ class TestOutlierScoresSemantics:
         # classes that do not overlap: the gap between them
         apart = get_confusion_zones_percentiles(scores, (scores > 4).astype(int), n_percentiles=3)
         assert tuple(apart) == (4.0, 5.0)
+
+    def test_get_percentiles_needs_a_positive_count(self):
+        from oplot.outlier_scores import get_percentiles
+
+        with pytest.raises(ValueError, match="n_percentiles"):
+            get_percentiles([1.0, 2.0], n_percentiles=0)

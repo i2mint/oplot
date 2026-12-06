@@ -73,7 +73,8 @@ def find_prop_markers(
     The proportion is measured at a score, counting every sample with that score or a
     lower one, so tied scores give the same thresholds whatever their order. A
     proportion that falls below several markers at once gives that score once per
-    marker, so thresholds line up with ratio_markers.
+    marker, so thresholds line up with ratio_markers (with ``add_full_out_zone``, the
+    last threshold may repeat one of them). Scores must be sorted and free of NaN.
 
     >>> scores = [1, 2, 3, 4]
     >>> find_prop_markers(scores, [0, 0, 1, 1], ratio_markers=(1, 0.75, 0.5), add_full_out_zone=False)
@@ -92,7 +93,7 @@ def find_prop_markers(
     sorted_scores = np.asarray(sorted_scores)
     sorted_truth = np.asarray(sorted_truth)
     if not np.any(sorted_truth == 0):
-        return np.array([])  # no normal sample: no proportion to track
+        return sorted_scores[:0]  # no normal sample: no proportion to track
     n = len(sorted_scores)
     stop_at_idx = find_last_normal_idx(sorted_truth) if add_full_out_zone else n - 1
     while stop_at_idx < n - 1 and sorted_scores[stop_at_idx + 1] == sorted_scores[stop_at_idx]:
@@ -140,6 +141,8 @@ def get_percentiles(scores, n_percentiles):
     array([5, 5, 5])
     """
 
+    if n_percentiles < 1:
+        raise ValueError(f"n_percentiles must be >= 1, got {n_percentiles}")
     sorted_scores = np.sort(scores)
     n_scores = len(sorted_scores)
     if n_scores == 0:
@@ -168,7 +171,8 @@ def get_confusion_zones_percentiles(scores, truth, n_percentiles=1):
     Get the boundaries of percentile zones inside the confused zone, i.e. the scores
     between the lowest anomaly score and the highest normal score.
 
-    When the classes do not overlap, the gap ``(max_normal, min_anomaly)`` is returned.
+    When the classes do not overlap, the gap ``(max_normal, min_anomaly)`` is returned
+    (as a tuple, like the ``n_percentiles == 1`` case; otherwise an array).
     Otherwise the percentiles are those of whichever class (normal or anomaly) has
     more samples in the confused zone (a tie in the counts uses the anomaly scores), and the zone's two ends are
     always included.
@@ -214,8 +218,7 @@ def get_confusion_zones_std(scores, truth=None, n_zones=6, std_per_zone=0.5):
     Get a list of zones boundaries based on the standard deviation of the normal scores
 
     The first boundary is the mean of the normal scores, then one every
-    ``std_per_zone`` standard deviations above it. Decision (i2mint/oplot#13): that is
-    intended. :func:`plot_scores_and_zones` paints scores at or below ``zones[0]``
+    ``std_per_zone`` standard deviations above it. That is intended: :func:`plot_scores_and_zones` paints scores at or below ``zones[0]``
     green, so the green region is the lower, more clearly normal half of the normal
     scores, and the shade shifts to red as scores climb above the mean.
 
