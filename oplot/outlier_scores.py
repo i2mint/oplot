@@ -96,7 +96,10 @@ def find_prop_markers(
         return sorted_scores[:0]  # no normal sample: no proportion to track
     n = len(sorted_scores)
     stop_at_idx = find_last_normal_idx(sorted_truth) if add_full_out_zone else n - 1
-    while stop_at_idx < n - 1 and sorted_scores[stop_at_idx + 1] == sorted_scores[stop_at_idx]:
+    while (
+        stop_at_idx < n - 1
+        and sorted_scores[stop_at_idx + 1] == sorted_scores[stop_at_idx]
+    ):
         stop_at_idx += 1  # a tie is never cut in the middle
     ratios = np.cumsum(sorted_truth == 0) / np.arange(1, n + 1)
     thresholds = []
@@ -104,7 +107,9 @@ def find_prop_markers(
     for idx in range(stop_at_idx + 1):
         if idx < n - 1 and sorted_scores[idx] == sorted_scores[idx + 1]:
             continue  # inside a tie: the ratio is only meaningful after the last tied sample
-        while marker_idx < len(ratio_markers) and ratios[idx] < ratio_markers[marker_idx]:
+        while (
+            marker_idx < len(ratio_markers) and ratios[idx] < ratio_markers[marker_idx]
+        ):
             thresholds.append(idx)
             marker_idx += 1
         if marker_idx == len(ratio_markers):
