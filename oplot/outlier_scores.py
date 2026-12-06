@@ -65,45 +65,53 @@ def find_prop_markers(
 ):
     """
     Find the score thresholds starting at which the proportion of n_normal / n_total
-    is on or below the values in ratio_markers. If the proportion is never reached, the
-    proportions are skipped and the thresholds array is shorter than the ratio_markers tuple
+    is below the values in ratio_markers. If the proportion is never reached, the
+    proportions are skipped and the thresholds array is shorter than the ratio_markers tuple.
     If add_full_out_zone is set to True, the zone where all scores are from abnormal sound is added and
     any zone above that one is removed.
+
+    The proportion is measured at a score, counting every sample with that score or a
+    lower one, so tied scores give the same thresholds whatever their order. A
+    proportion that falls below several markers at once gives that score once per
+    marker, so thresholds line up with ratio_markers (with ``add_full_out_zone``, the
+    last threshold may repeat one of them). Scores must be sorted and free of NaN.
+
+    >>> scores = [1, 2, 3, 4]
+    >>> find_prop_markers(scores, [0, 0, 1, 1], ratio_markers=(1, 0.75, 0.5), add_full_out_zone=False)
+    array([3, 3])
+    >>> find_prop_markers(scores, [0, 0, 1, 1], ratio_markers=(1, 0.75, 0.5))
+    array([2])
+
+    Ties: the order of equally scored samples does not matter.
+
+    >>> a = find_prop_markers([1, 2, 2, 3], [0, 0, 1, 1], ratio_markers=(1, 0.7))
+    >>> b = find_prop_markers([1, 2, 2, 3], [0, 1, 0, 1], ratio_markers=(1, 0.7))
+    >>> bool((a == b).all())
+    True
     """
 
+    sorted_scores = np.asarray(sorted_scores)
     sorted_truth = np.asarray(sorted_truth)
     if not np.any(sorted_truth == 0):
-        return np.array([])  # no normal sample: no proportion to track
-    tot_normal = 0
-    marker_idx = 0
-    marker = ratio_markers[marker_idx]
+        return sorted_scores[:0]  # no normal sample: no proportion to track
+    n = len(sorted_scores)
+    stop_at_idx = find_last_normal_idx(sorted_truth) if add_full_out_zone else n - 1
+    while stop_at_idx < n - 1 and sorted_scores[stop_at_idx + 1] == sorted_scores[stop_at_idx]:
+        stop_at_idx += 1  # a tie is never cut in the middle
+    ratios = np.cumsum(sorted_truth == 0) / np.arange(1, n + 1)
     thresholds = []
-    stop_at_idx = len(sorted_scores) - 1
-    if add_full_out_zone:
-        stop_at_idx = find_last_normal_idx(sorted_truth)
-    for idx, val in enumerate(sorted_truth):
-        if idx <= stop_at_idx:
-            if not val:
-                tot_normal += 1
-            ratio = tot_normal / (idx + 1)
-            if ratio < marker:
-                thresholds.append(idx)
-                marker_idx += 1
-                try:
-                    marker = ratio_markers[marker_idx]
-                except IndexError:
-                    if add_full_out_zone:
-                        thresholds.append(stop_at_idx)
-                    thresholds = np.array(thresholds)
-                    sorted_scores = np.array(sorted_scores)
-                    return sorted_scores[thresholds]
-        else:
+    marker_idx = 0
+    for idx in range(stop_at_idx + 1):
+        if idx < n - 1 and sorted_scores[idx] == sorted_scores[idx + 1]:
+            continue  # inside a tie: the ratio is only meaningful after the last tied sample
+        while marker_idx < len(ratio_markers) and ratios[idx] < ratio_markers[marker_idx]:
+            thresholds.append(idx)
+            marker_idx += 1
+        if marker_idx == len(ratio_markers):
             break
     if add_full_out_zone:
         thresholds.append(stop_at_idx)
-    thresholds = np.array(thresholds)
-    sorted_scores = np.array(sorted_scores)
-    return sorted_scores[thresholds]
+    return sorted_scores[np.array(thresholds, dtype=int)]
 
 
 def get_percentiles(scores, n_percentiles):
@@ -126,11 +134,22 @@ def get_percentiles(scores, n_percentiles):
     array([1.5, 2. , 2.5, 3. , 3.5, 4. ])
     >>> get_percentiles(arr, n_percentiles=7)
     array([1. , 1.5, 2. , 2.5, 3. , 3.5, 4. ])
+
+    A single score has nothing to interpolate: it is repeated.
+
+    >>> get_percentiles([5], n_percentiles=3)
+    array([5, 5, 5])
     """
 
+    if n_percentiles < 1:
+        raise ValueError(f"n_percentiles must be >= 1, got {n_percentiles}")
     sorted_scores = np.sort(scores)
     n_scores = len(sorted_scores)
+    if n_scores == 0:
+        raise ValueError("get_percentiles needs at least one score")
     diff = n_percentiles - n_scores
+    if diff > 0 and n_scores == 1:  # nothing to interpolate between
+        return np.repeat(sorted_scores, n_percentiles)
     if diff > 0:
         n_refine = int(np.ceil(diff / (n_scores - 1)))
         scores_steps = [i / (n_refine + 1) for i in np.diff(sorted_scores)]
@@ -149,7 +168,14 @@ def get_percentiles(scores, n_percentiles):
 # to use on train data
 def get_confusion_zones_percentiles(scores, truth, n_percentiles=1):
     """
-    Get the percentiles of the normal scores in the confused zone.
+    Get the boundaries of percentile zones inside the confused zone, i.e. the scores
+    between the lowest anomaly score and the highest normal score.
+
+    When the classes do not overlap, the gap ``(max_normal, min_anomaly)`` is returned
+    (as a tuple, like the ``n_percentiles == 1`` case; otherwise an array).
+    Otherwise the percentiles are those of whichever class (normal or anomaly) has
+    more samples in the confused zone (a tie in the counts uses the anomaly scores), and the zone's two ends are
+    always included.
 
     :param scores: an array of outlier scores
     :param truth: an array of 0 for normal and 1 for abnormal
@@ -190,6 +216,11 @@ def get_confusion_zones_percentiles(scores, truth, n_percentiles=1):
 def get_confusion_zones_std(scores, truth=None, n_zones=6, std_per_zone=0.5):
     """
     Get a list of zones boundaries based on the standard deviation of the normal scores
+
+    The first boundary is the mean of the normal scores, then one every
+    ``std_per_zone`` standard deviations above it. That is intended: :func:`plot_scores_and_zones` paints scores at or below ``zones[0]``
+    green, so the green region is the lower, more clearly normal half of the normal
+    scores, and the shade shifts to red as scores climb above the mean.
 
     :param scores: an array of outlier scores
     :param truth: an array of 0 for normal and 1 for abnormal
