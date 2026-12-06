@@ -148,3 +148,65 @@ class TestOutlierScoresFixes:
 
         assert find_last_normal_idx(np.array([1, 1, 1])) == -1
         assert len(find_prop_markers(np.array([1, 2, 3]), np.array([1, 1, 1]))) == 0
+
+
+class TestOutlierScoresSemantics:
+    """Decisions of i2mint/oplot#13."""
+
+    def test_get_percentiles_with_one_score_repeats_it(self):
+        from oplot.outlier_scores import get_percentiles
+
+        assert list(get_percentiles([5.0], n_percentiles=3)) == [5.0, 5.0, 5.0]
+        assert list(get_percentiles([5.0], n_percentiles=1)) == [5.0]
+        with pytest.raises(ValueError):
+            get_percentiles([], n_percentiles=2)
+
+    def test_find_prop_markers_ignores_the_order_inside_a_tie(self):
+        from oplot.outlier_scores import find_prop_markers
+
+        scores = [1, 2, 2, 2, 3, 4]
+        base = find_prop_markers(scores, [0, 0, 1, 0, 1, 1], ratio_markers=(1, 0.8, 0.6))
+        for truth in ([0, 1, 0, 0, 1, 1], [0, 0, 0, 1, 1, 1], [0, 0, 1, 0, 1, 1]):
+            assert list(find_prop_markers(scores, truth, ratio_markers=(1, 0.8, 0.6))) == list(base)
+
+    def test_a_ratio_dropping_past_several_markers_uses_one_threshold_each(self):
+        from oplot.outlier_scores import find_prop_markers
+
+        out = find_prop_markers(
+            [1, 2, 3, 4, 5],
+            [0, 1, 1, 1, 0],
+            ratio_markers=(1, 0.75, 0.5),
+            add_full_out_zone=False,
+        )
+        # at score 2 the ratio is 0.5: below 1 and below 0.75 at once
+        assert list(out) == [2, 2, 3]
+
+    def test_find_prop_markers_stays_below_the_markers_it_reaches(self):
+        from oplot.outlier_scores import find_prop_markers
+
+        out = find_prop_markers([1, 2, 3], [0, 0, 0], ratio_markers=(0.5,), add_full_out_zone=False)
+        assert len(out) == 0  # the proportion stays at 1: no marker is reached
+
+    def test_std_zones_start_at_the_normal_mean(self):
+        from oplot.outlier_scores import get_confusion_zones_std
+
+        scores = np.array([1.0, 2.0, 3.0, 10.0])
+        zones = get_confusion_zones_std(scores, [0, 0, 0, 1], n_zones=3, std_per_zone=1.0)
+        assert zones[0] == pytest.approx(2.0)  # the mean of the normal scores
+        assert zones[1] - zones[0] == pytest.approx(np.std([1.0, 2.0, 3.0]))
+
+    def test_percentile_zones_use_the_more_numerous_class_of_the_confused_zone(self):
+        from oplot.outlier_scores import get_confusion_zones_percentiles
+
+        scores = np.array([1, 2, 3, 3.5, 4, 5, 6, 6.5, 7.0])
+        truth = np.array([0, 0, 0, 1, 0, 0, 0, 1, 0])
+        # confused zone [3.5, 7]: 4 normal scores in it (4, 5, 6, 7) against 2 anomalies
+        assert list(get_confusion_zones_percentiles(scores, truth, n_percentiles=3)) == [
+            3.5,
+            5.0,
+            6.0,
+            7.0,
+        ]
+        # classes that do not overlap: the gap between them
+        apart = get_confusion_zones_percentiles(scores, (scores > 4).astype(int), n_percentiles=3)
+        assert tuple(apart) == (4.0, 5.0)
