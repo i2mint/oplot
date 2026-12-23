@@ -18,6 +18,10 @@ according to specified casting functions.
 ### Parameters
 
 \*\*kwargs_cast
+```rst
+dict of callables
+```
+
 : Mapping of keyword argument names to casting functions.
 
 ### Returns
@@ -220,6 +224,10 @@ Convert an array-like of floats (days since reference datetime) back to Timestam
 ### Parameters
 
 reference_time
+```rst
+pd.Timestamp, optional
+```
+
 : The fixed reference datetime (default: ‘1970-01-01’).
 
 ### Returns
@@ -232,6 +240,10 @@ since a fixed reference datetime.
 ### Parameters
 
 reference_time
+```rst
+pd.Timestamp, optional
+```
+
 : The fixed reference datetime (default: ‘1970-01-01’).
 
 ### Returns

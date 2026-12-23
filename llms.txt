@@ -2,11 +2,10 @@
 
 > A medley of plotting tools for data analysis
 
-
 ## Pages
 
-- [matrix.py](index.html.md): &#96;oplot&#96; is a medley of various plotting and visualization functions, with
-- [API reference](api.html.md): | &#96;oplot&#96;   | Plots that are frequently useful to us   |
+- [matrix.py](index.html.md): oplot is a medley of various plotting and visualization functions, with
+- [API reference](api.html.md): | oplot | Plots that are frequently useful to us |
 - [oplot](_autosummary/oplot.html.md): Plots that are frequently useful to us
 - [oplot.distributions](_autosummary/oplot.distributions.html.md): Plot distributions (density etc.) of data.
 - [oplot.matrix](_autosummary/oplot.matrix.html.md): Plotting matrices and matrix-structured data
@@ -20,8 +19,8 @@
 - [oplot.plot_stats](_autosummary/oplot.plot_stats.html.md): Functions to represent the accuracy of outlier or classification algorithms
 - [oplot.sequences](_autosummary/oplot.sequences.html.md): Plotting sequences
 - [oplot.ui_scores_mapping](_autosummary/oplot.ui_scores_mapping.html.md): Functions to create and plot outlier scores (or other) in a fixed bounded range. Intended to use to
-- [oplot.util](_autosummary/oplot.util.html.md): | &#96;cast_inputs&#96;(&#92;&#42;args_cast, &#92;&#42;&#92;&#42;kwargs_cast)         | Creates a decorator that casts the arguments...
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-06 01:25 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [oplot.util](_autosummary/oplot.util.html.md): | cast_inputs(&#42;args_cast, &#42;&#42;kwargs_cast) | Creates a decorator that casts the arguments and keyword ...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 18:02 UTC from commit 3f616d8 on branch master, for oplot...
 
 ## Optional
 

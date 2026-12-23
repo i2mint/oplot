@@ -33,7 +33,27 @@ capped at `max_size`.
 
 Heatmap plot of (X, y) sklearn-like data
 
-### oplot.matrix.heatmap_sns(df, , cmap='Oranges', xlabel=None, ylabel=None, xlabel_fontsize=12, ylabel_fontsize=12, x_tick_fontsize=10, y_tick_fontsize=10, figsize=11, x_tick_rotation=90, y_tick_rotation=0, show_colorbar=False, vert_lines=5, horiz_lines=5, linewidths=0.5, linecolor='white', major_line_color='#D3D3D3', major_line_style='-', vmin=0.2, vmax=1)
+The rows and columns of a `DataFrame` are labeled with its index and its columns,
+unless `y` or `col_labels` are given (`col_labels=False` for no column labels).
+When there are too many to be read, only every n-th is written. The room there is, is
+that of the axes at the time of the call: lay the figure out before, not after.
+An `extent` gives the axes other coordinates, so these labels are left out then.
+Labels are on both sides; `ylabel_right=False` keeps them off a plot to the right.
+
+Draws on `ax` if given. If not, draws on a new figure of size `figsize`, or on
+the current one if `figsize` is `False`.
+
+```pycon
+>>> _, ax = plt.subplots()
+>>> heatmap(pd.DataFrame({"A": [1, 2], "B": [3, 4]}, index=["x", "y"]), ax=ax)
+>>> [tick.label1.get_text() for tick in ax.xaxis.get_major_ticks()]
+['A', 'B']
+>>> [tick.label1.get_text() for tick in ax.yaxis.get_major_ticks()]
+['x', 'y']
+>>> plt.close()
+```
+
+### oplot.matrix.heatmap_sns(df, `*`, cmap='Oranges', xlabel=None, ylabel=None, xlabel_fontsize=12, ylabel_fontsize=12, x_tick_fontsize=10, y_tick_fontsize=10, figsize=11, x_tick_rotation=90, y_tick_rotation=0, show_colorbar=False, vert_lines=5, horiz_lines=5, linewidths=0.5, linecolor='white', major_line_color='#D3D3D3', major_line_style='-', vmin=0.2, vmax=1)
 
 A reusable heatmap function to visualize numerical dataframes with customizable options, including adding
 vertical and horizontal lines for better readability.

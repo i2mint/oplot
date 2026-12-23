@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-06T01:25:34Z",
+  "built_at": "2026-12-23T18:02:01Z",
   "package": {
     "name": "oplot",
-    "version": "0.1.29",
+    "version": "0.1.31",
     "display_name": "oplot",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "4e571ddef5388e16a578530c4a2a0866a99f7d85",
-    "short_commit": "4e571dd",
+    "commit": "3f616d8fb6dabe72c7db3e9b0187f0578078f16e",
+    "short_commit": "3f616d8",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/oplot",
-    "commit_url": "https://github.com/i2mint/oplot/commit/4e571ddef5388e16a578530c4a2a0866a99f7d85",
+    "commit_url": "https://github.com/i2mint/oplot/commit/3f616d8fb6dabe72c7db3e9b0187f0578078f16e",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/oplot",
-    "sha": "4e571ddef5388e16a578530c4a2a0866a99f7d85",
+    "sha": "613d9666ce93aa7c6a4d7c23a2f661582ca3ba11",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "47592897380",
-    "run_url": "https://github.com/i2mint/oplot/actions/runs/47592897380",
+    "run_id": "51401092220",
+    "run_url": "https://github.com/i2mint/oplot/actions/runs/51401092220",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.26",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,14 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.30",
-    "relation": "behind",
+    "latest": "0.1.31",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/oplot && cd oplot\ngit checkout 4e571ddef5388e16a578530c4a2a0866a99f7d85\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/oplot && cd oplot\ngit checkout 3f616d8fb6dabe72c7db3e9b0187f0578078f16e\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.1.29) is behind the latest release on PyPI (0.1.30): `pip install oplot` gives newer code than these docs describe."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }

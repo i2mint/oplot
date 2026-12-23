@@ -2,7 +2,6 @@
 
 > A medley of plotting tools for data analysis
 
-
 ## Pages in this subsection
 
 - [oplot](oplot.html.md): Plots that are frequently useful to us
@@ -18,7 +17,7 @@
 - [oplot.plot_stats](oplot.plot_stats.html.md): Functions to represent the accuracy of outlier or classification algorithms
 - [oplot.sequences](oplot.sequences.html.md): Plotting sequences
 - [oplot.ui_scores_mapping](oplot.ui_scores_mapping.html.md): Functions to create and plot outlier scores (or other) in a fixed bounded range. Intended to use to
-- [oplot.util](oplot.util.html.md): | &#96;cast_inputs&#96;(&#92;&#42;args_cast, &#92;&#42;&#92;&#42;kwargs_cast)         | Creates a decorator that casts the arguments...
+- [oplot.util](oplot.util.html.md): | cast_inputs(&#42;args_cast, &#42;&#42;kwargs_cast) | Creates a decorator that casts the arguments and keyword ...
 
 ## Optional
 

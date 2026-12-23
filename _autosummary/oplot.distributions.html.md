@@ -7,7 +7,7 @@ Plot distributions (density etc.) of data.
 | [`kdeplot_w_boundary_condition`](#oplot.distributions.kdeplot_w_boundary_condition)([data, x, y, ...])   | Custom KDE plot that respects a boundary condition and handles datetime data.   |
 |----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
 
-### oplot.distributions.kdeplot_w_boundary_condition(data=None, , x=None, y=None, boundary_condition=None, ax=None, levels=10, fill=True, cmap=None, figsize=None, \*\*kwargs)
+### oplot.distributions.kdeplot_w_boundary_condition(data=None, `*`, x=None, y=None, boundary_condition=None, ax=None, levels=10, fill=True, cmap=None, figsize=None, \*\*kwargs)
 
 Custom KDE plot that respects a boundary condition and handles datetime data.
 

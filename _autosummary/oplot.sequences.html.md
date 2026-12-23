@@ -8,7 +8,7 @@ Plotting sequences
 |-----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
 | [`fill_zeros`](#oplot.sequences.fill_zeros)(array, fill_val)                  | Replace zeros in the input array with the specified fill value.                                          |
 
-### oplot.sequences.bars(data, y=None, , x=None, hue=None, density_line=False, figsize=(18, 5), dodge=False, width=1, x_ticks=None, title=None, x_label=None, y_label=None, zero_thickness=None, barplot_kwargs=(), density_sigma=20, density_line_kwargs=(('color', 'black'),), ax=None)
+### oplot.sequences.bars(data, y=None, `*`, x=None, hue=None, density_line=False, figsize=(18, 5), dodge=False, width=1, x_ticks=None, title=None, x_label=None, y_label=None, zero_thickness=None, barplot_kwargs=(), density_sigma=20, density_line_kwargs=(('color', 'black'),), ax=None)
 
 Create a customizable barplot with optional zero replacement and an overlayed density (smoothed) line.
 
