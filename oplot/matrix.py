@@ -4,6 +4,7 @@ from typing import Union, Tuple
 
 import matplotlib.patches as patches
 import matplotlib.pylab as plt
+from matplotlib.font_manager import FontProperties
 
 import pandas as pd
 import numpy as np
@@ -118,6 +119,14 @@ def vlines_of_matrix(
             ax.set_ylabel(item_label)
 
 
+def _label_what_fits(axis, labels, *, length):
+    """Ticks for ``labels``, or for every n-th of them if ``length`` (in inches) is short"""
+    font_size = FontProperties(size=plt.rcParams[f"{axis.axis_name}tick.labelsize"])
+    n_that_fit = max(1, int(length * 72 / font_size.get_size_in_points()))
+    step = -(-len(labels) // n_that_fit) or 1
+    axis.set_ticks(range(0, len(labels), step), labels[::step])
+
+
 def heatmap(
     X,
     y=None,
@@ -132,16 +141,35 @@ def heatmap(
     ylabel_right=True,
     **kwargs,
 ):
-    """Heatmap plot of (X, y) sklearn-like data"""
+    """Heatmap plot of (X, y) sklearn-like data
+
+    The rows and columns of a ``DataFrame`` are labeled with its index and its columns,
+    unless ``y`` or ``col_labels`` are given (``col_labels=False`` for no column labels).
+    When there are too many to be read, only every n-th is written.
+
+    Draws on ``ax`` if given. If not, draws on a new figure of size ``figsize``, or on
+    the current one if ``figsize`` is ``False``.
+
+    >>> _, ax = plt.subplots()
+    >>> heatmap(pd.DataFrame({"A": [1, 2], "B": [3, 4]}, index=["x", "y"]), ax=ax)
+    >>> [tick.label1.get_text() for tick in ax.xaxis.get_major_ticks()]
+    ['A', 'B']
+    >>> [tick.label1.get_text() for tick in ax.yaxis.get_major_ticks()]
+    ['x', 'y']
+    >>> plt.close()
+    """
+    df_row_labels = df_col_labels = None
+    if isinstance(X, pd.DataFrame):
+        df_row_labels = list(X.index)
+        df_col_labels = list(X.columns) if col_labels is None else None
     X = np.array(X)
     n_items, n_cols = X.shape
-    if col_labels is not None:
-        if col_labels is not False:
-            assert len(col_labels) == n_cols, (
-                "col_labels length should be the same as the number of columns in the matrix"
-            )
-    elif isinstance(X, pd.DataFrame):
-        col_labels = list(X.columns)
+    if col_labels is None or col_labels is False:
+        col_labels = []
+    else:
+        assert len(col_labels) == n_cols, (
+            "col_labels length should be the same as the number of columns in the matrix"
+        )
 
     if figsize is None:
         x_size, y_size = X.shape
@@ -159,14 +187,14 @@ def heatmap(
     kwargs["cmap"] = cmap
     kwargs = dict(kwargs, interpolation="nearest", aspect="auto")
 
-    if figsize is not False:
-        plt.figure(figsize=figsize)
-
     if ax is None:
-        plt.imshow(X, **kwargs)
-    else:
-        ax.imshow(X, **kwargs)
-    plt.grid(None)
+        if figsize is not False:
+            plt.figure(figsize=figsize)
+        ax = plt.gca()
+
+    ax.imshow(X, **kwargs)
+    ax.grid(None)
+    ax_width, ax_height = ax.get_position().size * ax.figure.get_size_inches()
 
     if y is not None:
         y = np.array(y)
@@ -174,7 +202,7 @@ def heatmap(
 
         unik_ys, unik_ys_idx = np.unique(y, return_index=True)
         for u, i in zip(unik_ys, unik_ys_idx):
-            plt.hlines(
+            ax.hlines(
                 i - 0.5,
                 0 - 0.5,
                 n_cols - 0.5,
@@ -182,7 +210,7 @@ def heatmap(
                 linestyles="dotted",
                 alpha=0.5,
             )
-        plt.hlines(
+        ax.hlines(
             n_items - 0.5,
             0 - 0.5,
             n_cols - 0.5,
@@ -190,23 +218,22 @@ def heatmap(
             linestyles="dotted",
             alpha=0.5,
         )
-        plt.yticks(
+        ax.set_yticks(
             unik_ys_idx + np.diff(np.hstack((unik_ys_idx, n_items))) / 2, unik_ys
         )
-    elif isinstance(X, pd.DataFrame):
-        y_tick_labels = list(X.index)
-        plt.yticks(list(range(len(y_tick_labels))), y_tick_labels)
+    elif df_row_labels is not None:
+        _label_what_fits(ax.yaxis, df_row_labels, length=ax_height)
 
-    if col_labels is not None:
-        plt.xticks(list(range(len(col_labels))), col_labels)
+    if df_col_labels is not None:
+        _label_what_fits(ax.xaxis, df_col_labels, length=ax_width)
     else:
-        plt.xticks([])
+        ax.set_xticks(range(len(col_labels)), col_labels)
 
-    plt.gca().xaxis.set_tick_params(labeltop=xlabel_top, labelbottom=xlabel_bottom)
-    plt.gca().yaxis.set_tick_params(labelleft=ylabel_left, labelright=ylabel_right)
+    ax.xaxis.set_tick_params(labeltop=xlabel_top, labelbottom=xlabel_bottom)
+    ax.yaxis.set_tick_params(labelleft=ylabel_left, labelright=ylabel_right)
 
     if return_gcf:
-        return plt.gcf()
+        return ax.figure
 
 
 def labeled_heatmap(X, y=None, col_labels=None):
