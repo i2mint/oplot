@@ -121,8 +121,12 @@ def vlines_of_matrix(
 
 def _label_what_fits(axis, labels, *, length):
     """Ticks for ``labels``, or for every n-th of them if ``length`` (in inches) is short"""
+    labels = [str(label).replace("$", r"\$") for label in labels]  # not as math
     font_size = FontProperties(size=plt.rcParams[f"{axis.axis_name}tick.labelsize"])
-    n_that_fit = max(1, int(length * 72 / font_size.get_size_in_points()))
+    size = font_size.get_size_in_points()
+    if axis.axis_name == "x":  # side by side: what counts is the width of the text
+        size *= max([1, *(0.7 * len(label) for label in labels)])
+    n_that_fit = max(1, int(length * 72 / size))
     step = -(-len(labels) // n_that_fit) or 1
     axis.set_ticks(range(0, len(labels), step), labels[::step])
 
@@ -191,10 +195,11 @@ def heatmap(
         if figsize is not False:
             plt.figure(figsize=figsize)
         ax = plt.gca()
-
-    ax.imshow(X, **kwargs)
-    ax.grid(None)
-    ax_width, ax_height = ax.get_position().size * ax.figure.get_size_inches()
+        plt.sci(ax.imshow(X, **kwargs))  # the image that plt.colorbar() is about
+    else:
+        ax.imshow(X, **kwargs)
+    ax.grid(False)
+    ax_width, ax_height = ax.bbox.size / ax.figure.dpi
 
     if y is not None:
         y = np.array(y)
@@ -233,7 +238,7 @@ def heatmap(
     ax.yaxis.set_tick_params(labelleft=ylabel_left, labelright=ylabel_right)
 
     if return_gcf:
-        return ax.figure
+        return ax.figure.figure  # (that of a subfigure is the whole figure)
 
 
 def labeled_heatmap(X, y=None, col_labels=None):
@@ -244,7 +249,6 @@ def labeled_heatmap(X, y=None, col_labels=None):
         )
 
     heatmap(X, cmap="hot_r")
-    plt.grid(None)
 
     assert all(sorted(y) == y), "This will only work if your row_labels are sorted"
 
