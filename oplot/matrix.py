@@ -149,7 +149,10 @@ def heatmap(
 
     The rows and columns of a ``DataFrame`` are labeled with its index and its columns,
     unless ``y`` or ``col_labels`` are given (``col_labels=False`` for no column labels).
-    When there are too many to be read, only every n-th is written.
+    When there are too many to be read, only every n-th is written. The room there is, is
+    that of the axes at the time of the call: lay the figure out before, not after.
+    An ``extent`` gives the axes other coordinates, so these labels are left out then.
+    Labels are on both sides; ``ylabel_right=False`` keeps them off a plot to the right.
 
     Draws on ``ax`` if given. If not, draws on a new figure of size ``figsize``, or on
     the current one if ``figsize`` is ``False``.
@@ -163,7 +166,7 @@ def heatmap(
     >>> plt.close()
     """
     df_row_labels = df_col_labels = None
-    if isinstance(X, pd.DataFrame):
+    if isinstance(X, pd.DataFrame) and kwargs.get("extent") is None:
         df_row_labels = list(X.index)
         df_col_labels = list(X.columns) if col_labels is None else None
     X = np.array(X)

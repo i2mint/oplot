@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from oplot import heatmap
+from oplot.matrix import labeled_heatmap
 
 DF = pd.DataFrame([[1, 2, 3], [4, 5, 6]], index=["x", "y"], columns=list("ABC"))
 
@@ -110,3 +111,13 @@ def test_no_grid_is_drawn_however_often_it_is_called():
     for _ in range(2):
         heatmap(DF, ax=ax)
         assert not any(line.get_visible() for line in ax.get_xgridlines())
+
+
+def test_an_extent_is_filled_by_the_image():
+    heatmap(DF, extent=(0, 1, 0, 1))
+    assert (plt.xlim(), plt.ylim()) == ((0, 1), (0, 1))
+
+
+def test_a_labeled_heatmap_has_no_grid():
+    labeled_heatmap(DF.to_numpy(), y=np.array([0, 1]), col_labels=["A", "B", "C"])
+    assert not any(line.get_visible() for line in plt.gca().get_xgridlines())
